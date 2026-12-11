@@ -300,7 +300,7 @@ impl LinuxDevice {
             log::debug!("Next timeout in {duration:?}");
             Timespec {
                 tv_sec: duration.as_secs() as i64,
-                tv_nsec: duration.subsec_nanos() as i64,
+                tv_nsec: duration.subsec_nanos() as _,
             }
         } else {
             TIMESPEC_ZERO
